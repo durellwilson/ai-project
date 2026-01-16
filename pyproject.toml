@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-project"
+version = "0.1.0"
+description = "Production-ready AI data pipeline with TDD"
+requires-python = ">=3.12"
+authors = [{name = "AI Engineer", email = "engineer@example.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+keywords = ["ai", "data", "pipeline", "ml"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "typer>=0.9",
+    "structlog>=23.0",
+    "python-dotenv>=1.0",
+    "chardet>=5.0",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-asyncio>=0.21",
+    "pytest-mock>=3.11",
+    "black>=23.0",
+    "ruff>=0.1",
+    "pyright>=1.1",
+    "pre-commit>=3.3",
+    "invoke>=2.2",
+]
+
+[project.scripts]
+ai-project = "ai_project.__main__:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_project"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--cov=src/ai_project --cov-report=term-missing --cov-report=html --strict-markers"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow tests",
+]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["src/ai_project"]
+omit = ["*/tests/*", "*/__main__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+fail_under = 80
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "PIE", "PT", "RUF"]
+ignore = ["E501"]
+exclude = [".git", "__pycache__", "build", "dist"]
+
+[tool.ruff.isort]
+known-first-party = ["ai_project"]
+
+[tool.pyright]
+include = ["src"]
+exclude = ["**/node_modules", "**/__pycache__", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+reportMissingImports = true
+reportMissingTypeStubs = false
